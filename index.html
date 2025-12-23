@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Universo de Amor 💕</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@200;300;400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- PANTALLA DE CARGA -->
+    <div id="loading-screen" class="loading-screen active">
+        <div class="loading-content">
+            <div class="loading-heart-container">
+                <div class="loading-pulse-ring"></div>
+                <div class="loading-pulse-ring delay-1"></div>
+                <div class="loading-heart">💕</div>
+            </div>
+            <h1 class="loading-text">Cargando nuestra historia...</h1>
+            <div class="loading-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA DE CONTRASEÑA -->
+    <div id="password-screen" class="password-screen">
+        <div class="password-container">
+            <div class="lock-icon">🔒</div>
+            <h2 class="password-title">Acceso Privado</h2>
+            <p class="password-subtitle">
+                Esta página es solo para alguien muy especial...<br>
+                ¿Sabes la contraseña? 💕
+            </p>
+            <input 
+                type="password" 
+                id="password-input" 
+                class="password-input" 
+                placeholder="Escribe la contraseña..."
+                autocomplete="off"
+            >
+            <button id="password-submit" class="password-button">
+                🔓 Desbloquear
+            </button>
+            <p class="password-hint">
+                💡 Pista: Es lo que siento por ti todos los días
+            </p>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div id="main-content" class="main-content">
+        <!-- Barra de progreso -->
+        <div class="scroll-progress-bar">
+            <div class="scroll-progress-fill" id="scroll-progress"></div>
+        </div>
+
+        <!-- Canvas de fondo -->
+        <canvas id="background-canvas"></canvas>
+
+        <!-- Cursor personalizado -->
+        <div class="custom-cursor" id="custom-cursor">💕</div>
+
+        <!-- Partículas flotantes -->
+        <div class="particles-container" id="particles-container"></div>
+
+        <div class="container">
+            <!-- SECCIÓN HERO -->
+            <section class="hero-section">
+                <div class="hero-glow"></div>
+                
+                <div class="celestial-icons">
+                    <span class="celestial-icon moon">🌙</span>
+                    <span class="celestial-icon sparkle">✨</span>
+                    <span class="celestial-icon sun">☀️</span>
+                </div>
+
+                <h1 class="hero-title">Nuestro Universo de Amor</h1>
+
+                <div class="hero-subtitle">
+                    <span class="zap-icon">⚡</span>
+                    <p>3 Años y 10 Meses de Magia Pura</p>
+                    <span class="zap-icon">⚡</span>
+                </div>
+
+                <!-- Medidor de amor -->
+                <div class="love-meter">
+                    <div class="award-icon">🏆</div>
+                    <h3 class="love-meter-title">Nivel de Amor</h3>
+                    <div class="love-meter-bar">
+                        <div class="love-meter-fill" id="love-meter-fill">
+                            <span class="love-meter-text">0%</span>
+                        </div>
+                    </div>
+                    <p class="love-meter-label">¡Nivel MÁXIMO alcanzado! 💯</p>
+                </div>
+            </section>
+
+            <!-- CONTADOR EN TIEMPO REAL -->
+            <section class="realtime-counter">
+                <h2 class="counter-header">
+                    <span class="clock-icon">⏰</span>
+                    Contador en Tiempo Real
+                    <span class="clock-icon">⏰</span>
+                </h2>
+
+                <div class="time-grid-advanced">
+                    <div class="time-card-adv" data-type="years">
+                        <div class="time-icon-adv">📅</div>
+                        <div class="time-value-adv" id="years-adv">3</div>
+                        <div class="time-label-adv">Años</div>
+                    </div>
+                    <div class="time-card-adv" data-type="months">
+                        <div class="time-icon-adv">🗓️</div>
+                        <div class="time-value-adv" id="months-adv">10</div>
+                        <div class="time-label-adv">Meses</div>
+                    </div>
+                    <div class="time-card-adv" data-type="days">
+                        <div class="time-icon-adv">☀️</div>
+                        <div class="time-value-adv" id="days-adv">0</div>
+                        <div class="time-label-adv">Días</div>
+                    </div>
+                    <div class="time-card-adv" data-type="hours">
+                        <div class="time-icon-adv">⏰</div>
+                        <div class="time-value-adv" id="hours-adv">0</div>
+                        <div class="time-label-adv">Horas</div>
+                    </div>
+                    <div class="time-card-adv" data-type="minutes">
+                        <div class="time-icon-adv">⏱️</div>
+                        <div class="time-value-adv" id="minutes-adv">0</div>
+                        <div class="time-label-adv">Minutos</div>
+                    </div>
+                    <div class="time-card-adv" data-type="seconds">
+                        <div class="time-icon-adv">⚡</div>
+                        <div class="time-value-adv" id="seconds-adv">0</div>
+                        <div class="time-label-adv">Segundos</div>
+                    </div>
+                </div>
+
+                <div class="counter-footer">
+                    <p class="footer-text-1">Cada segundo a tu lado vale oro ✨</p>
+                    <p class="footer-text-2">Y seguiremos contando hasta el infinito 💫</p>
+                </div>
+            </section>
+
+            <!-- MENSAJES CON TYPING EFFECT -->
+            <section class="typing-messages-section">
+                <div class="typing-card">
+                    <div class="star-icon-rotating">⭐</div>
+                    <p class="typing-text" id="typing-text-1">
+                        "<span class="typed-content"></span><span class="cursor-blink">|</span>"
+                    </p>
+                </div>
+                <div class="typing-card">
+                    <div class="star-icon-rotating">⭐</div>
+                    <p class="typing-text" id="typing-text-2">
+                        "<span class="typed-content"></span><span class="cursor-blink">|</span>"
+                    </p>
+                </div>
+                <div class="typing-card">
+                    <div class="star-icon-rotating">⭐</div>
+                    <p class="typing-text" id="typing-text-3">
+                        "<span class="typed-content"></span><span class="cursor-blink">|</span>"
+                    </p>
+                </div>
+            </section>
+
+            <!-- LOGROS DESBLOQUEADOS -->
+            <section class="achievements-section">
+                <h2 class="achievements-title">
+                    <span class="trophy-icon">🏆</span>
+                    Logros Desbloqueados
+                </h2>
+
+                <div class="achievements-grid">
+                    <div class="achievement-card unlocked" data-achievement="1">
+                        <div class="achievement-emoji">🎂</div>
+                        <h3 class="achievement-name">Primer Año Juntos</h3>
+                        <div class="achievement-status">
+                            <span class="status-icon">🎁</span>
+                            Desbloqueado
+                        </div>
+                    </div>
+                    <div class="achievement-card unlocked" data-achievement="2">
+                        <div class="achievement-emoji">💑</div>
+                        <h3 class="achievement-name">Mil Días de Amor</h3>
+                        <div class="achievement-status">
+                            <span class="status-icon">🎁</span>
+                            Desbloqueado
+                        </div>
+                    </div>
+                    <div class="achievement-card unlocked" data-achievement="3">
+                        <div class="achievement-emoji">🌟</div>
+                        <h3 class="achievement-name">Tres Años Mágicos</h3>
+                        <div class="achievement-status">
+                            <span class="status-icon">🎁</span>
+                            Desbloqueado
+                        </div>
+                    </div>
+                    <div class="achievement-card locked" data-achievement="4">
+                        <div class="achievement-emoji">💍</div>
+                        <h3 class="achievement-name">Compromiso Eterno</h3>
+                        <div class="achievement-status locked-status">
+                            <span class="status-icon">🔒</span>
+                            Próximamente
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GALERÍA DE RECUERDOS -->
+            <section class="gallery-section">
+                <h2 class="gallery-title">
+                    <span class="camera-icon">📸</span>
+                    Galería de Recuerdos
+                </h2>
+
+                <div class="gallery-grid" id="gallery-grid">
+                    <!-- Se genera dinámicamente con JavaScript -->
+                </div>
+
+                <p class="gallery-caption">
+                    Cada foto cuenta una historia de amor 📸✨
+                </p>
+            </section>
+
+            <!-- MENSAJE FINAL ÉPICO -->
+            <section class="epic-finale">
+                <div class="book-icon-large">📖</div>
+                
+                <h2 class="finale-title">Para Ti, Mi Todo</h2>
+                
+                <div class="finale-message">
+                    <p>
+                        Esta página es solo una pequeña muestra de lo inmenso que es mi amor por ti. 
+                        Cada línea de código, cada animación, cada detalle fue pensado con el corazón 
+                        para celebrar lo más hermoso de mi vida: <span class="highlight-word">NOSOTROS</span>.
+                    </p>
+                </div>
+
+                <div class="finale-divider"></div>
+
+                <p class="finale-love">Con todo mi amor,</p>
+                <p class="finale-signature">Marco 💕</p>
+
+                <div class="finale-hearts" id="finale-hearts">
+                    <!-- Corazones generados dinámicamente -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
